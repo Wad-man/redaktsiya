@@ -31,11 +31,11 @@
 | Файл | Что это |
 |---|---|
 | `SKILL.md` | мета-скил установки: интервью фазы 0, фазы 1–7, дизайн-правила, апгрейд контракта |
-| `templates/AGENTS-BLOCK.md` | контракт v2 — 7 правил каждой сессии; вставляется в AGENTS.md проекта |
+| `templates/AGENTS-BLOCK.md` | контракт v3 — 7 правил каждой сессии; вставляется в AGENTS.md проекта |
 | `templates/CONSTITUTION.md` | конституция проекта §1–9 — значения и процедуры |
 | `templates/ISSUE-TEMPLATE.md`, `templates/PROTOCOL.md`, `templates/SKILL-ROLE.md` | шаблоны задачи, протокола смены и роли |
 | `templates/TOOL-REGISTRY.md` | реестр внешних инструментов |
-| `AGENTS.md` | правила правки самого пакета — для агентов и контрибьюторов |
+| `AGENTS.md` | правила правки самого пакета — для агентов и контрибьюторов; при установке не переносится |
 | `LICENSE` | лицензия пакета — MIT |
 | `research/` | обзоры соседних подходов и что из них взято |
 
@@ -46,11 +46,11 @@
 ```text
 Установи в этот проект процесс «Редакция» — пакет https://github.com/Wad-man/redaktsiya.
 
-1. Склонируй пакет в .agents/skills/redaktsiya-init (папку .git и каталог research из клона удалить;
-   команды подстрой под свою оболочку):
-   gh repo clone Wad-man/redaktsiya .agents/skills/redaktsiya-init -- --depth 1 --branch v0.6
-   rm -rf .agents/skills/redaktsiya-init/.git .agents/skills/redaktsiya-init/research
-   (если gh нет — git clone --depth 1 --branch v0.6 https://github.com/Wad-man/redaktsiya .agents/skills/redaktsiya-init)
+1. Склонируй пакет в .agents/skills/redaktsiya-init (папку .git, каталог research и файл AGENTS.md
+   из клона удалить; команды подстрой под свою оболочку):
+   gh repo clone Wad-man/redaktsiya .agents/skills/redaktsiya-init -- --depth 1 --branch v0.7
+   rm -rf .agents/skills/redaktsiya-init/.git .agents/skills/redaktsiya-init/research .agents/skills/redaktsiya-init/AGENTS.md
+   (если gh нет — git clone --depth 1 --branch v0.7 https://github.com/Wad-man/redaktsiya .agents/skills/redaktsiya-init)
 2. Прочитай .agents/skills/redaktsiya-init/SKILL.md и выполни его фазы 0–7.
    Начни с фазы 0: задай мне вопросы интервью одним списком и жди ответов —
    каркас не генерировать до получения всех значений слотов.
@@ -63,8 +63,8 @@ Claude Code: если проект ещё не связывает `.claude/skill
 
 ```bash
 # по тегу — закреплённая версия; без --branch — свежая main
-git clone --depth 1 --branch v0.6 https://github.com/Wad-man/redaktsiya .agents/skills/redaktsiya-init
-rm -rf .agents/skills/redaktsiya-init/.git .agents/skills/redaktsiya-init/research
+git clone --depth 1 --branch v0.7 https://github.com/Wad-man/redaktsiya .agents/skills/redaktsiya-init
+rm -rf .agents/skills/redaktsiya-init/.git .agents/skills/redaktsiya-init/research .agents/skills/redaktsiya-init/AGENTS.md
 # дальше: открыть сессию агента в проекте и сказать «запусти redaktsiya-init»
 ```
 
@@ -77,12 +77,13 @@ rm -rf .agents/skills/redaktsiya-init/.git .agents/skills/redaktsiya-init/resear
 
 ## Соседние подходы
 
-`research/` — обзоры того, что рядом: гайды вендоров по агентам, OpenSpec, AI-Disrupt PDLC, Vibe PPM, superpowers — с таблицами пересечений и списком взятого и отклонённого. Это соседи, не конкуренты: «Редакция» — про то, кто решает и как держать состояние, они — про смежные слои. Ссылки на `protocols/…` внутри обзоров ведут в рабочий журнал владельца, он не публикуется. При установке в проект `research/` не переносится.
+`research/` — обзоры того, что рядом: гайды вендоров по агентам, OpenSpec, AI-Disrupt PDLC, Vibe PPM, superpowers — с таблицами пересечений и списком взятого и отклонённого. Это соседи, не конкуренты: «Редакция» — про то, кто решает и как держать состояние, они — про смежные слои. Ссылки на `protocols/…` внутри обзоров ведут в рабочий журнал владельца, он не публикуется. При установке в проект `research/` и `AGENTS.md` пакета не переносятся.
 
 ## Развитие
 
 | Версия | Что появилось |
 |---|---|
+| v0.7 | контракт v3: доказательство красного прогона; конституция без повторов контракта (шаблоны «взял», «передача», «итог», колонка «Оформление» §2); выбывание навыков и ролей на ретро; предусловие установки; шаги воспроизведения бага в задаче |
 | v0.6 | останов качелей ревью с формой комментария, правило — с пробным прогоном и выходом при провале, секция «Рационализации» в шаблоне роли |
 | v0.5 | контракт v2: форма регрессионной проверки, память «разовое → правило», выбывание на ретро |
 | v0.4 | реестр внешних инструментов, «Цель» в задаче, маркеры дрейфа шаблонов |
@@ -90,8 +91,8 @@ rm -rf .agents/skills/redaktsiya-init/.git .agents/skills/redaktsiya-init/resear
 | v0.2 | GitHub и GitLab, детерминированные пороги сдачи |
 | v0.1 | каркас: контракт, конституция, шаблоны задачи, протокола и роли, промт установки |
 
-- Текущая версия — **v0.6**, предрелиз: контракт и шаблоны ещё меняются между версиями.
-- Версия контракта — в маркерах блока `РЕДАКЦИЯ::КОНТРАКТ v2` внутри AGENTS.md инстанса. Апгрейд — механика в SKILL.md §«Апгрейд контракта».
+- Текущая версия — **v0.7**, предрелиз: контракт и шаблоны ещё меняются между версиями.
+- Версия контракта — в маркерах блока `РЕДАКЦИЯ::КОНТРАКТ v3` внутри AGENTS.md инстанса. Апгрейд — механика в SKILL.md §«Апгрейд контракта».
 
 ## Лицензия
 
